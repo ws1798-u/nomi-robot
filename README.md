@@ -1,12 +1,11 @@
-# Nomi 家庭陪伴机器人 · 设计方案
+# 糯米 Nomi · 家庭陪伴机器人
 
-- `index.html` 首页：三款外观、三种放法、演示视频
-- `sim.html` 可交互、可拆解的 3D 模型（单文件，离线可开；`?style=nomi|cute|scifi` 选外观）
-- `app.html` APP 配网流程、界面设计、家电互联方案
-- `build.html` 样机制作指南：采购清单、尺寸图、接线表、步骤
-- `cad/` 打印文件（STL，115% 比例：机身、夹座、隐藏 USB-C 滑门、能自己倒车开上去的地面充电座）和生成脚本 `make_shell.py`
-- `firmware/` 样机程序（树莓派 Zero 2 W，Python；未经实物验证）：含长期记忆和主动问候（`brain.py`、`memory.py`、`greet.py`，手机后台 `/setup` 选 DeepSeek / GPT / Claude 填自己的 key，电脑上测试 `test_brain.py`）、自动回充 `dock.py`、电脑上的回充模拟 `sim_dock.py`、充电座信标程序 `dock_beacon/`
-- `make.html` 制造流程、选材、三条充电路和底部接口定义、成本估算、AI 对话接入方案
-- `demo.mp4` 97 秒演示视频
+N1 处于工程样机阶段。当前单台成本 2090 元。Mochi 和 Nova 的成本按外观差价估算。3D 与视频演示设计场景，实际进度见[硬件说明](app.html#hardware)。
 
-概念设计稿，成本与周期为估算值。
+- [首页](index.html) 展示外观、陪伴功能、看家、样机结构与预算。
+- [网页后台与看家](app.html) 介绍个性、音色、家庭记忆、配对、录像和分析。官网与实际设备后台相互独立。
+- [3D 拆解](sim.html) 支持切换外观、场景与子系统。可用 `?style=nomi|cute|scifi` 选择外观。
+- [样机制作指南](build.html) 与[制造文档](make.html) 共用制造编码，同一浏览器验证后保留 3 天。
+- `cad/` 包含 v1.9.9 结构件与生成脚本。18 款 STL 共打印 21 件，文件已按样机尺寸生成。
+- `firmware/` 提供原型程序和模拟工具，当前设备的个性设置与模型需要另行配置。
+- `demo.mp4` 是 97 秒概念演示视频。

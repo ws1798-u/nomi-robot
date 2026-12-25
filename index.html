@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nomi：会走、会聊天的家庭陪伴机器人</title>
-<meta name="description" content="Nomi 高 12.8 cm，轮子藏在机身里，能放地上走、放桌上陪、夹在显示器上看家。三款外观，附 3D 模型、APP 设计和制造成本。">
+<title>糯米 Nomi · 家庭陪伴机器人</title>
+<meta name="description" content="Nomi N1 样机高约 14.7 cm。了解网页后台、看家回放、3D 拆解与 N1 样机成本。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nomi：会走、会聊天的家庭陪伴机器人">
-<meta property="og:description" content="12.8 cm 高的陪伴机器人设计方案：三款外观、可拆解 3D 模型、APP 与家电互联、制造流程与成本。">
+<meta property="og:title" content="糯米 Nomi · 家庭陪伴机器人">
+<meta property="og:description" content="了解个人音色、配对看家、录像回顾和 N1 样机设计。">
 <meta property="og:image" content="share.jpg?v=20261121b">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -45,7 +45,7 @@
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
-<link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="nomi.css">
 <style>
   /* 页面 CSS：只管图片框内部和卡片组的高度 */
   @media (min-width: 640px) {
@@ -69,7 +69,6 @@
   #film .frame { --ratio: 56.25%; background: #0b0c0e; }
   #film .frame > video { object-fit: contain; }
   #film .fit-screen { height: min(600px, calc(100svh - 300px)); }
-  .scr .tab { flex: none; height: 54px; padding: 8px 6px 0; line-height: 1.3; } .scr .bd { overflow: hidden; }
   @media (max-width: 1023px) { #film .fit-screen { height: auto; } }
   @media (max-width: 639px) {
     .hero--product .hero__stage { aspect-ratio: 1 / 1; }
@@ -79,19 +78,17 @@
   #modes .panel > video { object-fit: cover; }
   @media (min-width: 900px) { #modes .grid > .card { grid-column: span 4; } }   /* 三张卡片始终并排，不折成 2 + 1 */
   @media (min-width: 640px) and (max-width: 899px) { #modes .panel { --p-h: 420px; } }
-  #heart .frame { background: var(--p-surface); display: flex; justify-content: center; align-items: flex-start; gap: 24px; padding: 40px 24px 0; overflow: hidden; }
-  #heart .frame .ph { flex: none; }
-  #heart .scr .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: rgba(18, 22, 20, 0.06); border-radius: 11px; padding: 3px; text-align: center; font-weight: 700; }
-  #heart .scr .seg span { padding: 6px 0; border-radius: 9px; }
-  #heart .scr .seg .on { background: #fff; color: var(--a); box-shadow: 0 1px 2px rgba(18, 22, 20, 0.1); }
-  #heart .rows__name { white-space: nowrap; }
-  @media (max-width: 1279px) { #heart .frame .ph + .ph { display: none; } }
-  @media (max-width: 639px) { #heart .frame { padding-top: 24px; } }
-  #app .frame { background: var(--p-surface); display: flex; justify-content: center; align-items: flex-start; gap: 24px; padding: 40px 24px 0; overflow: hidden; }
-  #app .frame .ph { flex: none; }
-  @media (max-width: 1279px) { #app .frame .ph + .ph { display: none; } }
-  @media (max-width: 1023px) { #modes .panel { --p-h: 300px; } }
-  @media (max-width: 639px) { #modes .panel { --p-h: 220px; } #app .frame { padding-top: 24px; } }
+  #heart .frame--photo { background: var(--p-bg, #eef0f3); }
+  #heart .frame--photo .frame__img { object-fit: contain; }
+  @media (max-width: 639px) {
+    #hero-h { font-size: min(10.8vw, 50px); }
+  }
+  #app .rows__value, #parts .rows__value { max-width: 34ch; white-space: normal; }
+  @media (max-width: 640px) {
+    #parts .rows > li, #app .rows > li { grid-template-columns: auto minmax(0, 1fr); }
+    #styles .cmp td { overflow-wrap: anywhere; }
+    #make .rows > li > p { grid-column: 1 / -1; }
+  }
 </style>
 <style>
 .hero__stage[data-hero3d] .hero3d{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s ease;touch-action:pan-y pinch-zoom;cursor:grab;-webkit-tap-highlight-color:transparent}
@@ -117,19 +114,19 @@
         <a class="nav__link" href="#styles">外观 <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
-            <a class="menu-card span-4" href="sim.html?style=nomi&v=20261125d"><div class="panel"><img class="frame__img" src="img/tile-nomi.jpg?v=20261121b" alt="米白色的 Nomi N1" loading="lazy"></div><span class="t-card">Nomi N1</span><span class="t-small muted">简约 · 米白配青绿</span></a>
-            <a class="menu-card span-4" href="sim.html?style=cute&v=20261125d"><div class="panel"><img class="frame__img" src="img/tile-cute.jpg?v=20261121b" alt="带熊耳朵的 Nomi Mochi" loading="lazy"></div><span class="t-card">Nomi Mochi</span><span class="t-small muted">可爱 · 熊耳朵和腮红</span></a>
-            <a class="menu-card span-4" href="sim.html?style=scifi&v=20261125d"><div class="panel"><img class="frame__img" src="img/tile-scifi.jpg?v=20261121b" alt="石墨黑的 Nomi Nova" loading="lazy"></div><span class="t-card">Nomi Nova</span><span class="t-small muted">科幻 · 石墨黑配冰蓝</span></a>
+            <a class="menu-card span-4" href="sim.html?style=nomi&v=199-web"><div class="panel"><img class="frame__img" src="img/tile-nomi.jpg?v=20261121b" alt="米白色的 Nomi N1" loading="lazy"></div><span class="t-card">Nomi N1</span><span class="t-small muted">简约 · 米白配青绿</span></a>
+            <a class="menu-card span-4" href="sim.html?style=cute&v=199-web"><div class="panel"><img class="frame__img" src="img/tile-cute.jpg?v=20261121b" alt="带熊耳朵的 Nomi Mochi" loading="lazy"></div><span class="t-card">Nomi Mochi</span><span class="t-small muted">可爱 · 熊耳朵和腮红</span></a>
+            <a class="menu-card span-4" href="sim.html?style=scifi&v=199-web"><div class="panel"><img class="frame__img" src="img/tile-scifi.jpg?v=20261121b" alt="石墨黑的 Nomi Nova" loading="lazy"></div><span class="t-card">Nomi Nova</span><span class="t-small muted">科幻 · 石墨黑配冰蓝</span></a>
           </div>
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="#modes">放法</a></div>
       <div class="nav__item"><a class="nav__link" href="#heart">AI 陪伴</a></div>
-      <div class="nav__item"><a class="nav__link" href="#app">APP</a></div>
+      <div class="nav__item"><a class="nav__link" href="#app">看家</a></div>
       <div class="nav__item"><a class="nav__link" href="#make">制造</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="sim.html?v=20261125d">打开 3D 模型</a>
+      <a class="btn btn--primary" href="sim.html?v=199-web">打开 3D 模型</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="菜单">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -142,37 +139,37 @@
     <div class="wrap"><div class="hero-text hero__in">
       <div class="hero__head">
         <div>
-          <h1 id="hero-h">会走、会聊天的家庭陪伴机器人</h1>
-          <p class="hero__lead">Nomi 高 12.8 cm，轮子藏在机身里。它认得家人、记得你说过的事，你回家时先开口迎接；也看家、放歌，替你开灯关空调。</p>
+          <h1 id="hero-h">糯米 Nomi<br>家庭陪伴机器人</h1>
+          <p class="hero__lead">给糯米起个名字，选一种声音，再调调它的幽默感。手机和它连上同一个 Wi-Fi，就能配对看家、回放录像。</p>
         </div>
-        <div class="btn-row"><a class="btn btn--primary" href="sim.html?v=20261125d">打开 3D 模型</a><a class="btn btn--secondary" href="#film">看演示视频</a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="sim.html?v=199-web">打开 3D 模型</a><a class="btn btn--secondary" href="#film">看演示视频</a></div>
       </div>
       <div class="hero__stage" data-hero3d>
         <picture><source media="(max-width: 639px)" srcset="img/lineup-phone.jpg?v=20261121b" width="840" height="840"><img src="img/lineup.jpg?v=20261121b" alt="三台 Nomi 并排：米白色的 N1、带熊耳朵的 Mochi、石墨黑的 Nova" width="2560" height="1132" fetchpriority="high"></picture><span class="hero3d-tip">拖动任意一台，上下左右转着看</span>
       </div>
       <div class="hero__names">
-        <a href="sim.html?style=nomi&v=20261125d"><b>Nomi N1</b><span>简约 · 胶囊耳朵</span></a>
-        <a href="sim.html?style=cute&v=20261125d"><b>Nomi Mochi</b><span>可爱 · 熊耳朵和腮红</span></a>
-        <a href="sim.html?style=scifi&v=20261125d"><b>Nomi Nova</b><span>科幻 · 面罩和灯带</span></a>
+        <a href="sim.html?style=nomi&v=199-web"><b>Nomi N1</b><span>简约 · 胶囊耳朵</span></a>
+        <a href="sim.html?style=cute&v=199-web"><b>Nomi Mochi</b><span>可爱 · 熊耳朵和腮红</span></a>
+        <a href="sim.html?style=scifi&v=199-web"><b>Nomi Nova</b><span>科幻 · 面罩和灯带</span></a>
       </div>
     </div></div>
   </section>
 
   <section class="section" id="styles" aria-labelledby="styles-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="styles-h">三款差在哪。<span class="muted">主板、电池、电机和摄像头完全一样。</span></h2></div>
+      <div class="section-head"><h2 id="styles-h">三款外观。<span class="muted">从正在打样的 N1 看起。</span></h2></div>
       <table class="cmp">
         <thead><tr><th scope="col"><span class="sr-only">项目</span></th><th scope="col">Nomi N1<small>简约</small></th><th scope="col">Nomi Mochi<small>可爱</small></th><th scope="col">Nomi Nova<small>科幻</small></th></tr></thead>
         <tbody>
           <tr><th scope="row">颜色</th><td><i style="background:#f6f2ea"></i><i style="background:#12b89a"></i>米白配青绿</td><td><i style="background:#fffaf3"></i><i style="background:#ff8fa3"></i>奶白配粉色</td><td><i style="background:#3a414c"></i><i style="background:#2fd0ff"></i>石墨黑配冰蓝</td></tr>
-          <tr><th scope="row">外壳工艺</th><td>高光免喷涂</td><td>亲肤手感漆</td><td>金属漆加 UV 光油</td></tr>
-          <tr><th scope="row">头顶</th><td>胶囊形硅胶耳朵</td><td>加大的熊耳朵，内侧粉色</td><td>向外张开的天线鳍片，尖端发光</td></tr>
-          <tr><th scope="row">脸</th><td>长条眼睛</td><td>大圆眼、猫咪嘴，腮红印在壳上</td><td>环绕面罩，带取景框和扫描线</td></tr>
-          <tr><th scope="row">灯光</th><td>底部一圈灯环</td><td>底部一圈灯环</td><td>底部、腰部、顶盖三圈灯带，胸口核心灯</td></tr>
+          <tr><th scope="row">外壳工艺</th><td>高精树脂，高光米白喷漆</td><td>亲肤手感漆</td><td>金属漆加 UV 光油</td></tr>
+          <tr><th scope="row">头顶</th><td>胶囊形工程树脂耳朵</td><td>加大的熊耳朵，内侧粉色</td><td>向外张开的天线鳍片，尖端发光</td></tr>
+          <tr><th scope="row">脸</th><td>茶色镜片，三套彩色表情</td><td>大圆眼、猫咪嘴，腮红印在壳上</td><td>环绕面罩，带取景框和扫描线</td></tr>
+          <tr><th scope="row">灯光</th><td>顶盖灯环、腰部导光条</td><td>底部一圈灯环</td><td>底部、腰部、顶盖三圈灯带，胸口核心灯</td></tr>
           <tr><th scope="row">多出的零件</th><td>无</td><td>小脚丫、小尾巴</td><td>两侧轮舱护甲</td></tr>
-          <tr><th scope="row">声音与性格</th><td>活泼可爱的女孩声音</td><td>同一个声音，语气更软更甜</td><td>同一个声音，语气冷静简练</td></tr>
-          <tr><th scope="row">配件</th><td colspan="3">三款都能穿毛绒连帽外套：奶白小猫、小老虎、樱花小熊、燕麦小兔、卷毛小羊，每款耳朵、尾巴各不一样，还有一件针织毛衣。<a class="link" href="sim.html?coat=1&v=20261125d">3D 里看看</a></td></tr>
-          <tr><th scope="row">单台成本</th><td>约 608 元</td><td>约 616 元（多 8 元）</td><td>约 622 元（多 14 元）</td></tr>
+          <tr><th scope="row">声音与性格</th><td colspan="3">在网页后台挑选音色、调节幽默程度。配对 Mac 后，还可用本人或获授权的录音设置个人音色。</td></tr>
+          <tr><th scope="row">配件</th><td colspan="3">三款都能穿毛绒连帽外套：奶白小猫、小老虎、樱花小熊、燕麦小兔、卷毛小羊，每款耳朵、尾巴各不一样，还有一件针织毛衣。<a class="link" href="sim.html?coat=1&v=199-web">3D 里看看</a></td></tr>
+          <tr><th scope="row">单台成本</th><td>2090 元</td><td>约 2098 元（多 8 元）</td><td>约 2104 元（多 14 元）</td></tr>
         </tbody>
       </table>
     </div>
@@ -180,21 +177,21 @@
 
   <section class="section" id="modes" aria-labelledby="modes-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="modes-h">地上自己走，桌上陪你工作，屏幕上当摄像头。<span class="muted">一台机器，三种放法。</span></h2></div>
+      <div class="section-head"><h2 id="modes-h">三种放法。<span class="muted">看看底盘和夹座的设计。</span></h2></div>
       <div class="grid">
         <article class="card card--row span-4">
-          <h3>地面：没电了自己回去充电</h3>
-          <p>两轮差速行走，最高 0.45 m/s。电量低于 15%，它顺着充电座的红外信标找回去，掉头沿中线倒车，顺着缓坡开上座子，磁铁吸正、触点接通。找不到就开口求助。座子背面一根 USB-C 线接电源。</p>
+          <h3>地面 · 倒车上座</h3>
+          <p>两只驱动轮藏在机身下方，后壳的红外接收头寻找充电座。模型演示了沿导轨倒车的过程。实物还要验证倾斜时的触点对准和充电。</p>
           <div class="panel"><video class="frame__img" src="img/mode-floor.mp4?v=20261122" poster="img/mode-floor.jpg?v=20261122" autoplay muted loop playsinline preload="metadata" aria-label="Nomi 在地面上开回充电座"></video></div>
         </article>
         <article class="card card--row span-4">
-          <h3>桌面：走到桌沿自己停</h3>
-          <p>降速到 0.1 m/s，悬崖传感器探出桌沿就刹停。坐满 45 分钟，它提醒你起来走走。</p>
+          <h3>桌面 · 感知边缘</h3>
+          <p>底盘前方两只探头、后方一只。三块 TCRT5000 已分别测到纸面靠近与移开，整车刹停仍待联调。</p>
           <div class="panel"><video class="frame__img" src="img/mode-desk.mp4?v=20261121b" poster="img/mode-desk.jpg?v=20261121b" autoplay muted loop playsinline preload="metadata" aria-label="Nomi 在书桌上走到桌沿后停住"></video></div>
         </article>
         <article class="card card--row span-4">
-          <h3>夹座：插上电脑就是摄像头</h3>
-          <p>宽夹口加弹簧撑脚夹住屏幕，托盘中心的磁铁吸住底盘。夹座一根 USB-C 线接电脑，电脑直接认出摄像头和麦克风，不用装驱动，同时给它充电。</p>
+          <h3>夹座 · 固定在显示器上</h3>
+          <p>黑色尼龙托盘承托机身，后撑脚适配屏幕厚度。通过夹座接电脑当摄像头仍在验证，目前可以通过看家网页查看画面。</p>
           <div class="panel"><video class="frame__img" src="img/mode-clip.mp4?v=20261121d" poster="img/mode-clip.jpg?v=20261121d" autoplay muted loop playsinline preload="metadata" aria-label="Nomi 坐在显示器顶部的夹座上当摄像头，显示器上是视频会议画面"></video></div>
         </article>
       </div>
@@ -203,43 +200,25 @@
 
   <section class="section" id="heart" aria-labelledby="heart-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="heart-h">它记得你，也会先开口。<span class="muted">大模型用你自己的 key：DeepSeek、GPT、Claude 任选。</span></h2></div>
+      <div class="section-head"><h2 id="heart-h">“你回来啦！”<span class="muted">一句问候，也能有自己的语气。</span></h2></div>
       <div class="grid grid--top">
         <div class="span-5 stack-5">
-          <p class="t-lead">你回家，它认出是你，先打招呼，还会接着上次没聊完的事问。它有自己的心情，也知道什么时候该安静。</p>
+          <p class="t-lead">想让糯米认真一点，还是多开几句玩笑？在网页后台选好语气，给家人分别建档，再设置适合全家的问候时间。</p>
           <ul class="rows">
-            <li><span class="rows__name">回家迎接</span><span class="rows__value">认出是谁，叫着名字迎上来</span></li>
-            <li><span class="rows__name">先开口</span><span class="rows__value">早安、睡前、今天要办的事</span></li>
-            <li><span class="rows__name">记得你</span><span class="rows__value">按人分开记，可改可删</span></li>
-            <li><span class="rows__name">认得家人</span><span class="rows__value">本机比对，画面不上传</span></li>
-            <li><span class="rows__name">有情绪</span><span class="rows__value">心情、精神、亲密度</span></li>
-            <li><span class="rows__name">自己选模型</span><span class="rows__value">填自己的 key，只存本机</span></li>
+            <li><span class="rows__name">名字与唤醒词</span><span class="rows__value">跟随名字或单独设置</span></li>
+            <li><span class="rows__name">幽默程度</span><span class="rows__value">0–100 从认真到俏皮</span></li>
+            <li><span class="rows__name">对话模型</span><span class="rows__value">板载、Mac 或云端</span></li>
+            <li><span class="rows__name">免打扰</span><span class="rows__value">设定时段或安静 2 小时</span></li>
           </ul>
+          <a class="link" href="app.html#sound">了解“我的音色”</a>
         </div>
-        <div class="frame frame--split span-6 start-7" role="img" aria-label="两个手机界面：回家时机器人先开口问候；后台选择大模型、填写 key">
-          <div class="ph" aria-hidden="true"><div class="scr"><div class="sb"><span>19:02</span><span>Wi-Fi</span></div><div class="bd">
-            <div class="h4">糯米<small>刚认出：妈妈 · 5 天没见</small></div>
-            <div class="bub">妈妈回来啦！我好想你～成都好玩吗？</div>
-            <div class="bub me">好玩，给你带了熊猫贴纸</div>
-            <div class="bub">哇！贴在我耳朵上好不好？对了，今天别忘了吃降压药哦。</div>
-            <div style="margin-top:2px"><span class="chip">认出 妈妈</span> <span class="chip">想念 +</span> <span class="chip">记得 去成都</span></div>
-            <div class="c" style="margin-top:auto"><div class="mut">心情</div><div class="big">开心 · 亲密度 76</div></div>
-          </div></div></div>
-          <div class="ph" aria-hidden="true"><div class="scr"><div class="sb"><span>21:20</span><span>Wi-Fi</span></div><div class="bd">
-            <div class="h4">对话模型<small>用你自己的 key，按用量付给服务商</small></div>
-            <div class="seg"><span>DeepSeek</span><span>GPT</span><span class="on">Claude</span></div>
-            <div><div class="mut">模型名</div><div class="inp">claude-opus-5-5</div></div>
-            <div><div class="mut">API key</div><div class="inp f">sk-ant-••••••••3f2a</div></div>
-            <div class="c"><div class="row" style="padding:3px 0"><b>主动开口</b><div class="sw on"></div></div><div class="row" style="padding:3px 0"><b>离开几小时算回家</b><span class="mut">3 ›</span></div><div class="row" style="padding:3px 0"><b>免打扰</b><span class="mut">22:30–7:30 ›</span></div></div>
-            <div class="pri" style="margin-top:auto">保存并试一句</div>
-          </div></div></div>
-        </div>
+        <div class="frame frame--photo frame--split span-6 start-7"><img class="frame__img" src="img/tile-nomi.jpg" alt="米白色的糯米 N1" loading="lazy"></div>
       </div>
       <div class="grid" style="margin-top:var(--s-7,48px)">
-        <article class="card span-6"><h3>记得你说过的事</h3><p>一段对话结束后，大模型帮它整理出值得记住的事，按人分开存。喜好、习惯一直留着；“下周去成都”这类小事 14 天后淡忘，带日期的到那天会提起。后台能逐条改、删，对它说“把这件事忘了”也行。</p></article>
-        <article class="card span-6"><h3>分寸：惦记，不打扰</h3><p>免打扰时段只亮灯、换表情，不出声。同一个人隔一阵才再开口；连着几次没人理，就把间隔拉长。说完一句没人接话，它就安静下来，不追问。</p></article>
-        <article class="card span-6"><h3>情绪有来由</h3><p>被摸头、陪它聊天，心情变好；被冷落、电量低，会蔫。深夜犯困。谁好几天没回家，再见到时会特别开心，台词里也会说想你了。</p></article>
-        <article class="card span-6"><h3>换一身毛绒外套</h3><p>像毛绒玩偶一样从头包到脚：奶白小猫、小老虎、樱花小熊、燕麦小兔、卷毛小羊。耳朵套筒按三款原来的耳朵（胶囊耳、熊耳、天线鳍片）各做一套，整个包住还跟着一起动；只露出表情屏、摄像头和底下的测距窗。<a class="link" href="sim.html?coat=1&v=20261125d">在 3D 模型里换着穿</a></p></article>
+        <article class="card span-6"><h3>把熟悉的声音带给糯米</h3><p>在配对的 Mac 上，用本人或经授权的单人录音和原文设置音色。录音只需 3–15 秒，可以试听、停用和删除。断开 Mac 后使用板载音色。</p></article>
+        <article class="card span-6"><h3>每个人有自己的记忆</h3><p>选择家庭成员，粘贴聊天记录或导入文件，预览、勾选后再保存。可以改掉一条记忆，也可以撤销上次导入。早安、回家和睡前问候都能设定次数和安静时段。</p></article>
+        <article class="card span-6"><h3>先试聊，再决定用哪个模型</h3><p>板载模型有快速、均衡、智能三档，也能配合 Mac 本地模型或配置云服务。文字试聊不读写家庭记忆，也不会让机器人做动作。</p></article>
+        <article class="card span-6"><h3>换一身毛绒外套</h3><p>像毛绒玩偶一样从头包到脚：奶白小猫、小老虎、樱花小熊、燕麦小兔、卷毛小羊。耳朵套筒按三款原来的耳朵（胶囊耳、熊耳、天线鳍片）各做一套，整个包住还跟着一起动；只露出表情屏、摄像头和底下的测距窗。<a class="link" href="sim.html?coat=1&v=199-web">在 3D 模型里换着穿</a></p></article>
       </div>
     </div>
   </section>
@@ -248,17 +227,18 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-5">
-          <h2 id="parts-h">拆开看，里面有八个子系统</h2>
-          <p class="t-lead">两节电池压在机身中下部，重心低；起步和停车都是软的，加速度不超过 1 m/s²，急停不点头。3D 模型里每一层都能单独拆出来看。</p>
+          <h2 id="parts-h">拆开看 N1 样机</h2>
+          <p class="t-lead">在 v1.9.9 里，18 个打印文件组成 21 件零件。米白色外壳里有一副工程树脂骨架，正面用茶色镜片遮住屏幕边缘。</p>
           <ul class="rows rows--spec">
-            <li><span class="rows__name">摄像头</span><span class="rows__value">1080p · 120° 广角</span></li>
-            <li><span class="rows__name">驱动轮</span><span class="rows__value">Ø43 mm 橡胶轮 · 最高 0.45 m/s</span></li>
-            <li><span class="rows__name">麦克风与喇叭</span><span class="rows__value">4 麦阵列 · 36 mm 5 W</span></li>
-            <li><span class="rows__name">电池</span><span class="rows__value">2 × 18650 · 24.1 Wh</span></li>
-            <li><span class="rows__name">充电</span><span class="rows__value">自动回充座 · 夹座 · 底部隐藏 USB-C</span></li>
-            <li><span class="rows__name">尺寸与重量</span><span class="rows__value">124 × 124 × 128 mm · 约 420 g</span></li>
+            <li><span class="rows__name">主控</span><span class="rows__value">树莓派 Zero 2 W</span></li>
+            <li><span class="rows__name">彩屏</span><span class="rows__value">2.4 英寸 ST7789</span></li>
+            <li><span class="rows__name">摄像头</span><span class="rows__value">OV5647 · 实测 640 × 480</span></li>
+            <li><span class="rows__name">收音</span><span class="rows__value">INMP441 · 本机普通话听写</span></li>
+            <li><span class="rows__name">外放</span><span class="rows__value">MAX98357A · 36 mm / 4 Ω / 3 W</span></li>
+            <li><span class="rows__name">尺寸</span><span class="rows__value">约 143 × 143 × 147 mm</span></li>
           </ul>
-          <a class="link" href="sim.html?v=20261125d">在 3D 里逐层拆开</a>
+          <a class="link" href="sim.html?v=199-web">在 3D 里逐层拆开</a>
+          <a class="link" href="app.html#hardware">了解材料与实测进度</a>
         </div>
         <div class="frame frame--photo frame--split span-6 start-7">
           <img class="frame__img" src="img/parts.jpg?v=20261121b" alt="Nomi 的拆解图：前后外壳分开，中间是主板、电池、电机和轮子，上方是顶盖和耳朵" loading="lazy">
@@ -269,9 +249,9 @@
 
   <section class="section" id="film" aria-labelledby="film-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="film-h">97 秒，看它过完一天</h2></div>
+      <div class="section-head"><h2 id="film-h">97 秒，看糯米的一天。<span class="muted">概念演示</span></h2></div>
       <figure class="frame frame--photo fit-screen">
-        <video class="frame__img" controls playsinline preload="metadata" poster="img/poster.jpg?v=20261125d" aria-label="Nomi 演示视频：穿着毛绒外套问候、巡逻、控制家电、桌面模式、夹屏幕模式、跳舞和拆解"><source src="demo.mp4?v=20261125d" type="video/mp4"></video>
+        <video class="frame__img" controls playsinline preload="metadata" poster="img/poster.jpg?v=199-web" aria-label="Nomi 演示视频：穿着毛绒外套问候、巡逻、控制家电、桌面模式、夹屏幕模式、跳舞和拆解"><source src="demo.mp4?v=199-web" type="video/mp4"></video>
       </figure>
     </div>
   </section>
@@ -280,32 +260,22 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-5">
-          <h2 id="app-h">四步连上手机，一句话管全家电器</h2>
-          <p class="t-lead">蓝牙配网，之后走 Wi-Fi。新的智能设备走 Matter，老空调、老电视用头顶的红外管遥控。</p>
+          <h2 id="app-h">打开浏览器，看看家里。</h2>
+          <p class="t-lead">在 Mac 后台生成一次性配对码，手机连上同一个 Wi-Fi 就能查看画面。预览可以旋转，录不录像、要不要声音，都由你选。</p>
           <ul class="rows">
-            <li><span class="rows__name">配网</span><span class="rows__value">4 步，约 3 分钟</span></li>
-            <li><span class="rows__name">红外遥控</span><span class="rows__value">360°，8 m</span></li>
-            <li><span class="rows__name">对话</span><span class="rows__value">DeepSeek / GPT / Claude，用自己的 key</span></li>
+            <li><span class="rows__name">首次配对</span><span class="rows__value">8 位配对码，2 分钟内有效</span></li>
+            <li><span class="rows__name">录像</span><span class="rows__value">每段最长 5 分钟，保存在卡上</span></li>
+            <li><span class="rows__name">存储空间</span><span class="rows__value">256 MB–32 GB，可循环覆盖</span></li>
+            <li><span class="rows__name">提醒</span><span class="rows__value">移动、人脸、无活动、遮挡和画面中断</span></li>
           </ul>
-          <a class="link" href="app.html">看 APP 界面和互联方案</a>
+          <a class="link" href="app.html#pair">查看手机配对步骤</a>
         </div>
-        <div class="frame frame--split span-6 start-7" role="img" aria-label="Nomi Home APP 的首页和家电页">
-          <div class="ph" aria-hidden="true"><div class="scr"><div class="sb"><span>18:30</span><span>Wi-Fi</span></div><div class="bd">
-            <div class="h4">晚上好<small>糯米在客厅 · 心情开心</small></div>
-            <div class="c row"><div class="av">◉</div><div><b>糯米</b><div class="mut"><span class="dot"></span> 在线 · 电量 82%</div></div></div>
-            <div class="g2"><div class="c"><div class="mut">今天陪伴</div><div class="big">3 小时 20 分</div></div><div class="c"><div class="mut">提醒你喝水</div><div class="big">5 次</div></div></div>
-            <div class="c"><b>快捷指令</b><div class="g3" style="margin-top:7px"><div class="sec">回家</div><div class="sec">睡觉</div><div class="sec">出门</div></div></div>
-          </div><div class="tab"><b><i></i>首页</b><span><i></i>看家</span><span><i></i>家电</span><span><i></i>我的</span></div></div></div>
-          <div class="ph" aria-hidden="true"><div class="scr"><div class="sb"><span>20:10</span><span>Wi-Fi</span></div><div class="bd">
-            <div class="h4">家电<small>客厅 · 4 台设备，2 台开着</small></div>
-            <div class="g2">
-              <div class="c"><div class="row"><b>台灯</b><div class="sw on"></div></div><div class="mut">Matter · 亮度 70%</div></div>
-              <div class="c"><div class="row"><b>风扇</b><div class="sw"></div></div><div class="mut">Matter · 已关</div></div>
-              <div class="c"><div class="row"><b>窗帘</b><div class="sw"></div></div><div class="mut">Matter · 已合上</div></div>
-              <div class="c"><div class="row"><b>空调</b><div class="sw on"></div></div><div class="mut">红外 · 制冷 26°</div></div>
-            </div>
-            <div class="c"><b>场景</b><div class="row" style="margin-top:6px"><span>回家：开灯、开空调</span><span class="chip">执行</span></div><div class="row" style="margin-top:6px"><span>睡觉：全关、去充电</span><span class="chip">执行</span></div></div>
-          </div><div class="tab"><span><i></i>首页</span><span><i></i>看家</span><b><i></i>家电</b><span><i></i>我的</span></div></div></div>
+        <div class="span-6 start-7 review-story">
+          <div class="watch-strip" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="muted">回看示例 · 抽样画面</p>
+          <h3>“小球是往哪边滚的？”</h3>
+          <p>选一段录像，或询问今天发生了什么。可以在本机先筛选动静，再交给配对的 Mac 分析画面。抽帧可能漏掉短暂动作，点击时间点能回到原片核实。</p>
+          <a class="link" href="app.html#review">了解录像回顾和提醒</a>
         </div>
       </div>
     </div>
@@ -314,17 +284,17 @@
   <section class="section" id="make" aria-labelledby="make-h">
     <div class="wrap">
       <div class="section-head section-head--row">
-        <div><h2 id="make-h">从一台样机到量产。<span class="muted">每一步花多少钱，都算过。</span></h2></div>
+        <div><h2 id="make-h">从一台样机到量产。<span class="muted">样机进度与量产预算。</span></h2></div>
         <a class="link" href="make.html">看完整的制造文档</a>
       </div>
       <div class="grid grid--top">
         <div class="span-6">
       <ul class="rows">
-            <li><span class="rows__name"><a class="link" href="build.html">先做一台能跑的样机</a></span><p>3D 打印外壳加现成的开发板。零件清单、图纸、接线和程序都写好了。</p><span class="rows__value">约 550–900 元</span></li>
-            <li><span class="rows__name">单台物料与组装</span><p>按首批 1000 台估算，逐项列了 41 种零件。</p><span class="rows__value">约 608 元</span></li>
+            <li><span class="rows__name"><a class="link" href="build.html?v=199-web">先做一台能跑的样机</a></span><p>用现成的开发板和 3D 打印外壳组装。指南包含零件清单、图纸、接线和程序。</p><span class="rows__value">需制造编码</span></li>
+            <li><span class="rows__name">Nomi N1 单台成本</span><p>按当前样机计算。首批 1000 台的物料和组装费用在制造文档中另行估算。</p><span class="rows__value">2090 元</span></li>
             <li><span class="rows__name">模具、认证和打样</span><p>开工前一次性投入，不含团队工资。</p><span class="rows__value">57–88 万元</span></li>
             <li><span class="rows__name">从立项到出货</span><p>样机、工程验证、开模、设计验证、小批量、量产，共 11 步。</p><span class="rows__value">9–12 个月</span></li>
-            <li><span class="rows__name">AI 对话的运行成本</span><p>语音识别、大模型、语音合成和云服务，按一台活跃设备算。</p><span class="rows__value">每月约 9.7 元</span></li>
+            <li><span class="rows__name">云端对话费用示例</span><p>按一台活跃设备估算。使用本地模型时，费用另计。</p><span class="rows__value">每月约 9.7 元</span></li>
           </ul>
         </div>
         <div class="frame frame--photo frame--split span-6 start-7">
@@ -342,21 +312,21 @@
         <h2 id="close-h">在浏览器里把它拆开看</h2>
         <p>不用安装。换外观、切场景、拖动滑杆逐层拆解。</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="sim.html?v=20261125d">打开 3D 模型<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl btn--wide" href="sim.html?v=199-web">打开 3D 模型<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Nomi</a>
-          <p class="footer__lede">一只 12.8 cm 高的家庭陪伴机器人的完整设计方案。</p>
+          <p class="footer__lede">糯米 Nomi · 家庭陪伴机器人。N1 样机高约 14.7 cm。</p>
         </div>
         <div class="span-2 footer__col"><h3>机器人</h3><ul><li><a href="#styles">三款外观</a></li><li><a href="#modes">三种放法</a></li><li><a href="#heart">记忆与主动问候</a></li><li><a href="#parts">内部结构</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>演示</h3><ul><li><a href="sim.html?v=20261125d">3D 模型</a></li><li><a href="#film">演示视频</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>APP</h3><ul><li><a href="app.html#pair">配网流程</a></li><li><a href="app.html#ui">界面设计</a></li><li><a href="app.html#iot">家电互联</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>制造</h3><ul><li><a href="build.html">样机制作指南</a></li><li><a href="make.html#flow">量产流程</a></li><li><a href="make.html#bom">成本清单</a></li><li><a href="make.html#ai">AI 对话</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>演示</h3><ul><li><a href="sim.html?v=199-web">3D 模型</a></li><li><a href="#film">演示视频</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>网页后台</h3><ul><li><a href="app.html#ui">个性设置</a></li><li><a href="app.html#sound">我的音色</a></li><li><a href="app.html#pair">手机看家</a></li><li><a href="app.html#review">录像回顾</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>制造</h3><ul><li><a href="build.html?v=199-web">样机制作指南</a></li><li><a href="make.html#flow">量产流程</a></li><li><a href="make.html#bom">成本清单</a></li><li><a href="make.html#ai">AI 对话</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 Nomi 概念设计稿。尺寸与成本为估算值，量产前需打样验证和供应商报价。</span>
+        <span>&copy; 2026 Nomi N1 样机。3D 和视频为设计演示，量产费用待报价。</span>
         <div class="socials"></div>
       </div>
     </div>
@@ -366,6 +336,6 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/hero3d.js?v=20261125b8"></script>
+<script type="module" src="assets/hero3d.js?v=199-web"></script>
 </body>
 </html>

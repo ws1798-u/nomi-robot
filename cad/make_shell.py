@@ -147,7 +147,7 @@ USB_DX = 1.0                     # 底部隐藏 USB-C 转接板（垫块）中�
 # · 耳朵根部是一个球（半径 EAR_RB），坐在顶盖上的球窝里，四周留 EAR_GAP。球心在顶盖外表面下 EAR_SINK（沿壳面法线），
 #   顶盖的孔在外表面处比球小一点，球从下面塞进去就卡住、拔不出来；下面再用一个托碗 ear_cup() 托住（粘在顶盖里面）。
 # · 耳朵沿壳面法线竖着（往外张约 25°），绕“沿壳面的左右切线”前后摆 ±EAR_SWING。球绕自己的球心转，
-#   所以不管摆到哪，球和孔之间都是同一圈 0.3 的细缝，没有槽、也不会露出里面。
+#   耳朵胶囊根部缩颈，给摆到端点的过渡段留空间。顶盖孔沿和托碗仍用同一个球心。
 # · 耳朵下面伸出一根拨杆，舵机摇臂通过一根 1 mm 钢丝（两头 Z 形弯）推它。拨杆孔离球心 EAR_LEVER，摇臂孔离轴心 EAR_RH，
 #   所以舵机转 ±asin(EAR_LEVER / EAR_RH · sin 20°) ≈ ±41°，耳朵摆 ±20°。
 # 舵机用 3.7 g 小舵机：轴沿左右方向，机身朝里平躺在最上层搁板上。
@@ -233,13 +233,27 @@ def revolve(points, seg=None):
     return Manifold.revolve(CrossSection([ccw(points)]), seg or SEG)
 
 
+def shell_outer_profile():
+    """底部收口的曲率较大，加密轴向采样以减小环向棱线。"""
+    heights = np.linspace(Y0 * K, YCAP * K, 90)
+    outer = []
+    for lo, hi in zip(heights[:-1], heights[1:]):
+        subdivisions = 8 if lo < 35 * K else 1
+        outer.extend((prof(h), h) for h in np.linspace(lo, hi, subdivisions, endpoint=False))
+    outer.append((prof(heights[-1]), heights[-1]))
+    return outer
+
+
+def shell_envelope():
+    """用于裁剪外壳附件，裁面和实际外壁使用同一组采样点。"""
+    return revolve([(0.01, Y0 * K)] + shell_outer_profile() + [(0.01, YCAP * K)])
+
+
 def shell_body():
     """离地 Y0..YCAP 的空心壳体，上下都开口。"""
-    hs = np.linspace(Y0 * K, YCAP * K, 90)
-    outer = [(prof(h), h) for h in hs]
     his = np.linspace(Y0 * K, YCAP * K, 240)                   # 内壁底部有个拐点，取密一点
     inner = [(inner_r(h), h) for h in his[::-1]]
-    return revolve(outer + inner)
+    return revolve(shell_outer_profile() + inner)
 
 
 def sector(a0, a1, r0, r1, z0, z1, n=24):
@@ -481,20 +495,24 @@ def door_path():
     return revolve([(inner_r(h) + 0.5, h) for h in hs] + [(inner_r(h) - g - door_t(min(max(h, z0), z1)) - FIT, h) for h in hs[::-1]])
 
 
-def _knob(e=0.0):
+def _knob(e=0.0, floor_gap=0.0):
     """拨片（门在关闭位置）：端面在壳面下 0.3，往里伸进门板 1.0（沿半径量）。e：四周放大（给门上的插槽用）。
     v1.9.1：壳壁在这里很斜（斜率 1.2–2.1），插槽底是斜面，沿半径多挖 e 只等于垂直于槽底 e / 2.4；
-    所以槽底沿半径多挖 e × sqrt(1 + 斜率²)，垂直于槽底也是 e。插槽沿半径深 1.0 + 0.47，门板还剩约 1.1（沿半径）。"""
+    槽底沿半径多挖 floor_gap × sqrt(1 + 斜率²)，单独控制槽底法向间隙和剩余壁厚。"""
     z0, z1 = _door_z()
     g = nfit(z0, z1)
     zk = (WIN_Z0 + WIN_Z1) / 2 * K
     sl = max(abs(inner_r(h + 0.05) - inner_r(h - 0.05)) / 0.1 for h in np.linspace(zk - 2.5 - e, zk + 2.5 + e, 30))
     da = 0.025 + e / (inner_r(zk) - g - DOOR_T)     # 按门板内表面的半径换算角度，侧边的缝也不小于 e
-    return band(zk - 2.5 - e, zk + 2.5 + e, prof(zk) - inner_r(zk) - 0.3, g + 1.0 + e * math.sqrt(1 + sl * sl)) ^ sector(math.pi - 0.22 - da, math.pi - 0.22 + da, 1, 200, 0, 60 * K, 8)
+    return band(zk - 2.5 - e, zk + 2.5 + e, prof(zk) - inner_r(zk) - 0.3, g + 1.0 + floor_gap * math.sqrt(1 + sl * sl)) ^ sector(math.pi - 0.22 - da, math.pi - 0.22 + da, 1, 200, 0, 60 * K, 8)
+
+
+USB_KNOB_GLUE_GAP = 0.32
+USB_KNOB_FLOOR_GAP = 0.27
 
 
 def usb_door():
-    """滑门本体（v1.9 起不带拨片）。门在关闭位置（居中对着正后方）。门外表面有一个小插槽（四周和槽底都比拨片大 0.2，留胶），拨片 usb_knob() 插进去粘牢。
+    """滑门本体。门在关闭位置（居中对着正后方），门外侧插槽给拨片四周和槽底留胶。
     v1.8 以前拨片和门是一体的：拨片一离开窗口就卡在壳壁里，门根本推不进导轨。现在先把门从导轨一头转进去，再从窗口把拨片粘上。"""
     z0, z1 = _door_z()
     g = nfit(z0, z1)
@@ -502,7 +520,7 @@ def usb_door():
     outer = [(inner_r(h) - g, h) for h in hs]
     inner = [(inner_r(h) - g - door_t(h), h) for h in hs[::-1]]
     d = revolve(outer + inner) ^ sector(math.pi - DOOR_HALF, math.pi + DOOR_HALF, 1, 200, 0, 60 * K, 48)
-    return d - _knob(0.2)
+    return d - _knob(USB_KNOB_GLUE_GAP, USB_KNOB_FLOOR_GAP)
 
 
 def usb_knob():
@@ -637,8 +655,7 @@ def tof_divider():
         wall = wall - cone
     wall = wall.rotate([TOF_TILT, 0, 0]).translate([0, yc, zc])
     z0, z1 = TOF_STRIP_ZC - TOF_STRIP_H / 2 - 3, TOF_STRIP_ZC + TOF_STRIP_H / 2 + 3
-    solid = revolve([(0.01, Y0 * K)] + [(prof(h), h) for h in np.linspace(Y0 * K, YCAP * K, 90)] + [(0.01, YCAP * K)])
-    return (wall ^ solid) - _skin(TOF_STRIP_T + 0.3, 1.0, z0, z1)
+    return (wall ^ shell_envelope()) - _skin(TOF_STRIP_T + 0.3, 1.0, z0, z1)
 
 
 # ToF 曲面长条（v1.8）：前壳正前方、腰部光带下面，一条两头圆的长条，外表面和壳面齐平、顺着壳面弯，看不到凹进去的盖片。
@@ -758,7 +775,7 @@ def half(front):
     body = shell_body() - cutters()
     if front:
         boss, cut = tof_window()
-        solid = revolve([(0.01, Y0 * K)] + [(prof(h), h) for h in np.linspace(Y0 * K, YCAP * K, 90)] + [(0.01, YCAP * K)])
+        solid = shell_envelope()
         body = (body + (boss ^ solid) + tof_strip_pad()) - tof_strip_recess() - cut + tof_divider() - tof_board_relief()
         cs, cc = cam_socket()
         body = (body + (cs ^ solid)) - cc - cam_opening()
@@ -1063,7 +1080,7 @@ def cap():
         ro = EAR_RB + EAR_GAP + CUP_T + FIT
         lip = lip - ear_place(Manifold.sphere(ro, 96) + cyl_z(ro, 0, 14, seg=96), s_)
     part = dome + lip + cap_mag_tabs(r)
-    # 耳朵球窝：以球心为中心、半径 EAR_RB + EAR_GAP 的球挖掉。球心在外表面下 EAR_SINK，所以外表面处的孔比球小，球卡得住；
+    # 顶盖球窝和托碗共用球心和半径，保留外侧孔沿挡住耳朵球头。
     # 止口在球窝和托碗那里让开
     for s_ in (1, -1):
         part = part - ear_place(Manifold.sphere(EAR_RB + EAR_GAP, 96), s_)
@@ -1226,8 +1243,16 @@ def frame():
 def ear():
     """耳朵（v1.5，球窝式）：根部一个 R EAR_RB 的球 + Ø13.8 的胶囊（局部坐标：球心是原点，z 沿壳面法线），
     球下面伸出一根拨杆（截面 3 × 5），末端一个 Ø1.4 的孔穿 1 mm 钢丝连杆。打 2 个，左右一样。
-    要和顶盖球窝配 0.3 的缝，用光固化韧性树脂打（TPU 精度不够），打磨后喷青绿。"""
-    e = Manifold.sphere(EAR_RB, 96) + cyl_z(EAR_R, 0, EAR_H, seg=64) + Manifold.sphere(EAR_R, 64).translate([0, 0, EAR_H])
+    胶囊根部半径缩小 0.20 mm，在球心上方 8–10 mm 过渡回原轮廓，避免摆动端点擦到顶盖孔沿。"""
+    neck = EAR_R - 0.20
+    join = math.acos(neck / EAR_RB)
+    root = [(EAR_RB * math.cos(a), EAR_RB * math.sin(a))
+            for a in np.linspace(-math.pi / 2, join, 85)[1:-1]]
+    tip = [(EAR_R * math.cos(a), EAR_H + EAR_R * math.sin(a))
+           for a in np.linspace(0, math.pi / 2, 41)[1:-1]]
+    profile = [(0.0, -EAR_RB)] + root + [(neck, EAR_RB * math.sin(join)), (neck, 8.0),
+               (EAR_R, 10.0), (EAR_R, EAR_H)] + tip + [(0.0, EAR_H + EAR_R)]
+    e = revolve(profile, 192)
     lever = box(-1.5, 1.5, -2.5, 2.5, -EAR_LEVER - 2.5, -EAR_RB + 1.0)
     return e + lever - cyl_x(hole(0.7, 20), -3, 3, 0, -EAR_LEVER, 20)
 
@@ -1328,20 +1353,25 @@ DOCK_R = 84 * K                   # 底板半径
 RAMP_W, RAMP_LIP = 29.0, 0.6      # 底板外圈 29 mm 宽的缓坡，坡度约 7°；边缘 0.6 mm 不能再厚：要比机器人滑垫离地的 1 mm 低
 DOCK_YF = -(RB * K + 8)           # 后墙正面
 DOCK_WD = 22.0                    # 后墙厚度（里面放信标板、USB-C 转接板和配重）
+DOCK_ACCESS_W = 60.0              # 后侧装料口宽
+DOCK_ACCESS_Z0, DOCK_ACCESS_Z1 = 8.0, 92.0
+DOCK_ACCESS_R = 3.0               # 装料口圆角
 RAIL_X = WHEEL_X + WHEEL_W / 2 + 2    # 导轨内侧：轮子外侧再留 2 mm
 RAIL_H, RAIL_T = 5.0, 3.0
 PLUG_R, PLUG_FT = 14.8, 1.2       # 浮动接口台：本体半径（磁铁坑外圈 1.5 mm）、底部凸缘厚
 PLUG_FL = PLUG_R + FIT + 1.2      # 凸缘半径：比内唇开口多 1.2，卡得住
 PLUG_FLOAT = 2.0                  # 接口台能左右（X 方向）各滑 2 mm：轮子在导轨里还有 ±2 mm 余量，靠磁铁把接口台拉到垫片正下方
-PLUG_DOWN, PLUG_UP = 3.6, 6.9 + 0.1           # 接口台顶面：平时落在 3.6（弹针头 4.6，比机器人后倾时外壳最低处 4.7 还低）；被磁铁吸起最多到 7.0，底盘在 6.9 先贴上
+PLUG_DOWN, PLUG_UP = 3.6, 7.0    # 接口台校核高度；底盘接触高度为 6.9
+PLUG_STOP_GAP = 0.30             # 接口台顶面到 7.0 时，凸缘上方到内唇的轴向余量
 SLEEVE_TOP = 3.6
 CAP_T = 1.6                       # 底盖环厚（v1.1 是 0.8）
 CAP_R = PLUG_FL + FIT + PLUG_FLOAT + 2.0     # 盖住套筒底口，四周多 2 mm 粘胶
 PLUG_Z0 = GROUND + CAP_T          # 接口台落下时底面的高度（压在底盖环上）
 PLUG_H = PLUG_DOWN - PLUG_Z0
-LIP_Z = PLUG_Z0 + PLUG_FT + (PLUG_UP - PLUG_DOWN) + 0.1     # 套筒内唇下沿：凸缘顶到这里就停（内唇厚约 1 mm）
+LIP_Z = PLUG_Z0 + PLUG_FT + (PLUG_UP - PLUG_DOWN) + PLUG_STOP_GAP
 BEACON_Z = IR_RX_Z * K            # 信标灯高度 = 机器人接收头高度
 BEACON_SIDE = 27                  # 左右两颗信标灯斜着照的角度（度）
+BEACON_OFFSET = 12.0              # 斜孔轴心在后墙正面后 7 mm 处的横向偏移
 # 轮子挡块（v1.3）：两条导轨的最里面各一块，机器人倒车时【轮子】顶上去就停。
 # v1.2 是外壳后背碰挡块：机身在滑垫上能前后点头 ±4°，后背是弧面，停的位置会前后差 ±3 mm，
 # 而地线弹针要落在宽 0.8 的环上（前后只能差 ±0.4），会经常充不上。轮子绕轮轴转，最后面那一点永远在轮轴正后方一个半径，
@@ -1376,12 +1406,12 @@ def beacon_block():
     左右两颗斜着 27° 往两边照（和中间那束有一点重叠，不留空隙）。返回 (实体, 要挖掉的孔)。"""
     y0, y1 = DOCK_YF - 16, DOCK_YF
     z = BEACON_Z
-    solid = box(-17, 17, y0, y1, z - 7, z + 7)
+    solid = box(-20, 20, y0, y1, z - 7, z + 7)
     holes = cyl_y(1.2, DOCK_YF - 9, DOCK_YF + 1, 0, z, 24)                 # 中间：细长光阑
     holes = holes + cyl_y(hole(2.5 + FIT, 32), y0 - 1, DOCK_YF - 8.9, 0, z, 32)       # 中间：灯座
-    holes = holes + cyl_y(hole(2.9 + FIT, 32), y0 - 1, y0 + 1.0, 0, z, 32)            # 灯的凸缘
+    holes = holes + cyl_y(hole(2.9 + FIT, 32), y0 - 1, y0 + 1.0, 0, z, 32)            # 后侧凸缘沉孔
     for s_ in (1, -1):
-        h = cyl_y(hole(2.5 + FIT, 32), -12, 14, 0, 0, 32).rotate([0, 0, -s_ * BEACON_SIDE]).translate([s_ * 9, DOCK_YF - 7, z])
+        h = cyl_y(hole(2.5 + FIT, 32), -13, 14, 0, 0, 32).rotate([0, 0, -s_ * BEACON_SIDE]).translate([s_ * BEACON_OFFSET, DOCK_YF - 7, z])
         holes = holes + h
     return solid, holes
 
@@ -1393,7 +1423,7 @@ def dock_base():
     · 中间是套筒，里面放浮动接口台（dock_plug，单独打印）：平时落下去，机器人倒车经过时碰不到；
       到位后磁铁把它吸起来、左右拉正，贴住底盘垫片，两根弹针接通 VBUS 和 GND；
     · 两条导轨最里面各有一块轮子挡块，定住前后位置：机器人倒车、两个轮子顶到挡块就停，正好在接口台上方（和机身点不点头无关）；
-    · 后墙正面有三颗红外信标灯（左、中、右）和状态灯缝，背面下方是 USB-C 电源口，墙里放信标小板和配重。"""
+    · 后墙正面有三颗红外信标灯（左、中、右）和状态灯缝；背面装料口供装板和配重，下面保留独立 USB-C 口。"""
     plate = revolve([(0.01, GROUND), (DOCK_R, GROUND), (DOCK_R, GROUND + RAMP_LIP), (DOCK_R - RAMP_W, 0), (0.01, 0)])
     yf, d = DOCK_YF, DOCK_WD
     w, h = 30 * K, 85 * K
@@ -1402,6 +1432,15 @@ def dock_base():
     wall = wall + (bs ^ box(-w, w, yf - d, yf, GROUND - 0.5, h))
     wall = wall - bh
     wall = wall - box(-5, 5, yf - d - 1, yf - d + 3, 1.5, 5.5)                # 背面 USB-C 开口 10 × 4
+    # 只穿透背板，保留上下横梁和两侧边框。装好电路后可用可拆绝缘片遮住后口。
+    hw = DOCK_ACCESS_W / 2
+    z0, z1, rr = DOCK_ACCESS_Z0, DOCK_ACCESS_Z1, DOCK_ACCESS_R
+    y0, y1 = yf - d - 1, yf - d + 3
+    opening = box(-hw + rr, hw - rr, y0, y1, z0, z1) + box(-hw, hw, y0, y1, z0 + rr, z1 - rr)
+    for x in (-hw + rr, hw - rr):
+        for z in (z0 + rr, z1 - rr):
+            opening = opening + cyl_y(rr, y0, y1, x, z, 32)
+    wall = wall - opening
     wall = wall - box(-15 * K, 15 * K, yf - 3, yf + 1, 70 * K, 70 * K + 3)    # 正面状态灯缝
     # 轮子挡块：在导轨槽里，只比轮子左右各宽 1.5；挡块面的位置让轮子（半径 wr）顶到上沿时机身中心在 y = 0
     wr = WHEEL_D / 2
@@ -1433,7 +1472,7 @@ def dock_base():
 
 
 def dock_plug():
-    """浮动接口台：放在充电座的套筒里，上下能滑 3.6 mm，左右能滑 2 mm。顶面一圈 6 颗 Ø6 × 3 圆片磁铁，中间两根弹针（VBUS、GND）。
+    """浮动接口台：工作抬升 3.30 mm，套筒机械行程 3.70 mm，左右各滑 2 mm。顶面一圈 6 颗 Ø6 × 3 圆片磁铁，中间两根弹针（VBUS、GND）。
     平时靠自重落在底盖环上（顶面离底板 3.6）；机器人停到位，磁铁隔着空气把它吸上去，贴住底盘的锰钢垫片。打印时凸缘朝下。"""
     H = PLUG_H
     p = cyl_z(PLUG_FL, 0, PLUG_FT, seg=64) + revolve([(0.01, PLUG_FT - 0.1), (PLUG_R, PLUG_FT - 0.1), (PLUG_R, H - 0.3), (PLUG_R - 0.3, H), (0.01, H)])

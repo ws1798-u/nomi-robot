@@ -1,0 +1,60 @@
+.review-story {
+  min-width: 0;
+  border-radius: 24px;
+  background: white;
+  color: #111519;
+  padding: clamp(16px, 2.1vw, 32px);
+}
+.humor-control:focus-visible { outline: 3px solid #0c8f79; outline-offset: 2px; }
+.review-story h3 { font-size: clamp(24px, 2.4vw, 36px); line-height: 1.3; font-weight: 500; margin: 18px 0 12px; }
+.review-story p { line-height: 1.65; margin: 0 0 20px; }
+.watch-strip { display: grid; gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 12px; }
+.watch-strip span {
+  aspect-ratio: 1.12; border-radius: 12px;
+  background: linear-gradient(165deg, transparent 55%, #00000008 55%), linear-gradient(#e3ebec 64%, #ccd6d7 64%);
+  position: relative; overflow: hidden;
+}
+.watch-strip span::before {
+  content: ""; position: absolute; bottom: 22%; left: var(--ball, 38%); width: 24%; aspect-ratio: 1; border-radius: 100%;
+  background: radial-gradient(circle at 34% 24%, #73e9d5, #0eac94 46%, #07594e 85%); box-shadow: 5px 6px 5px #113d4236;
+}
+.watch-strip span:first-child { --ball: 11%; }
+.watch-strip span:last-child { --ball: 65%; }
+.watch-strip span::after { content: "00:04"; font: 12px monospace; position: absolute; top: 8px; left: 9px; color: #45595a; }
+.watch-strip span:first-child::after { content: "00:01"; }
+.watch-strip span:last-child::after { content: "00:07"; }
+.guide-hero, .guide-split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 6vw, 92px); }
+.guide-page .card .pad p { font-size: 16px; }
+.guide-page .card h3 { margin-top: 0; }
+.guide-page .num { display: block; color: #077860; font-size: 14px; font-weight: 500; margin-bottom: 14px; }
+.guide-page .dark .num { color: #70dac6; }
+.guide-page .dark .card { color: #fff; }
+.guide-page .dark .card p { color: #d1d6db; }
+.guide-page .sec-head { margin-bottom: 30px; }
+.guide-page .grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.guide-page .pair-steps { padding-left: 1.4em; margin: 0; }
+.guide-page .pair-steps li { margin-top: 14px; padding-left: .5em; }
+.guide-page .pair-steps li::marker { color: #087866; font-weight: 600; }
+.guide-page .panel-white { background: white; }
+.guide-page .humor-box { margin-top: 18px; padding: 20px; border-radius: 14px; background: #f2f5f6; }
+.guide-page .humor-box output { float: right; font-variant-numeric: tabular-nums; }
+.humor-control { display: block; width: 100%; accent-color: #077860; margin: 10px 0; min-height: 32px; }
+.guide-page #humor-reply { min-height: 3.5em; margin: 0; }
+.guide-page .guide-figure { margin: 0; }
+.guide-page .guide-figure img { width: 100%; border-radius: 18px; display: block; }
+.guide-page figcaption { color: #536164; font-size: 14px; margin-top: 10px; }
+.guide-page .sublead { color: #59626b; margin-bottom: 22px; }
+.guide-page .dark .sublead { color: #cbd1d8; }
+.guide-page h1 { line-height: 1.12; }
+.guide-page .jump-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.guide-page .jump-links .btn { margin: 0; }
+.guide-page .guide-split + .grid { margin-top: 40px; }
+@media (max-width: 900px) {
+  .guide-hero, .guide-split, .guide-page .grid { grid-template-columns: minmax(0, 1fr); }
+  .guide-page section, .guide-page header.hero { padding-block: 52px; }
+  .guide-page nav .wrap { width: 100%; padding-inline: 18px; }
+  .guide-page .guide-figure { max-width: 560px; }
+}
+@media (max-width: 400px) {
+  .watch-strip span::after { font-size: 10px; }
+}
